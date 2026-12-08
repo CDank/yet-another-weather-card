@@ -9,7 +9,7 @@ Yes, the world needed another one. A custom weather card with animated SVG icons
 - **Today's high / low** — forecasted ↑ high and ↓ low shown in the header below the current temperature
 - **Expandable daily view** — tap a day for its hourly (or day/night) detail
 - **Location-based weather** — fetch weather for any GPS coordinate or track a `device_tracker` / `person` entity (powered by [Open-Meteo](https://open-meteo.com/), free, no API key)
-- Custom sensor entities override weather attributes — temperature, humidity, pressure, and wind speed/direction (shown as a compass label)
+- Custom sensor entities override weather attributes — temperature, humidity, pressure, and wind speed/direction (shown as a compass label); tap a sensor value to open its detail dialog
 - Per-mode forecast item counts and layout (scroll or wrap), plus an optional temperature graph
 - Optional fixed card height so switching views doesn't shift the dashboard
 - Multi-language: English, Deutsch, Français, Magyar

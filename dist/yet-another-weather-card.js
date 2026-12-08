@@ -5,7 +5,7 @@
  * a toggleable hourly/daily forecast, an optional temperature graph, and
  * support for custom temperature, humidity, pressure and wind sensor entities.
  *
- * Version: 1.7.0
+ * Version: 1.7.2
  * Author:  Balazs Skorka (upstream)
  * Customized fork — see the commit history for the full list of changes.
  *
@@ -1908,7 +1908,7 @@ window.customCards.push({
 });
 
 console.info(
-  "%c YET-ANOTHER-WEATHER-CARD %c v1.7.0 ",
+  "%c YET-ANOTHER-WEATHER-CARD %c v1.7.2 ",
   "color: white; background: #185FA5; font-weight: 700; padding: 2px 6px; border-radius: 3px 0 0 3px;",
   "color: #185FA5; background: white; font-weight: 700; padding: 2px 6px; border: 1px solid #185FA5; border-radius: 0 3px 3px 0;"
 );
