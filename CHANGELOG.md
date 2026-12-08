@@ -21,6 +21,8 @@ Customized fork of upstream v1.6.0 ([CDank/yet-another-weather-card](https://git
 - **Strip icons** — fixed clipping, jitter, and vertical/horizontal centering. Icon size is pinned in CSS so Home Assistant's global styles can't collapse the SVG, and each strip icon is re-centred once per motif by reframing its viewBox.
 - **Icon animation positioning** — animations now use `transform-box: fill-box` with an own-box `transform-origin`, so rotating/drifting elements spin in place instead of orbiting the icon centre (root cause of clouds and other motifs being mispositioned).
 - Guarded `_resolveValue` against `null` weather-attribute lookups in location mode.
+- **Precipitation icons no longer wobble** — clouds above rain, snow, lightning, hail and the "exceptional" mark no longer drift sideways over the stationary precipitation. `cloudy` / `partlycloudy` keep their drift.
+- Strip icons are now centred on the motif at rest instead of a random animation phase, so their position is consistent.
 
 ---
 

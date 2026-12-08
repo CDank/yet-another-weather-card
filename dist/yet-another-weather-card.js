@@ -731,15 +731,18 @@ class YetAnotherWeatherCard extends LitElement {
           <rect x="14" y="62" width="64" height="3" rx="1.5" fill="#B4B2A9"/>
           <rect x="20" y="74" width="60" height="3" rx="1.5" fill="#888780"/>
         </g>`;
+    // Clouds that sit above precipitation (rain, snow, bolt, hail, "!") use
+    // the non-animated "cloud-static" class: the falling elements don't drift,
+    // so a drifting cloud would visibly slide back and forth over them.
     else if (c === "rainy" || c === "pouring")
-      body = svg`${cloud(20, 28, 1.2, "#5F5E5A")}
+      body = svg`${cloud(20, 28, 1.2, "#5F5E5A", "cloud-static")}
                  ${drops(28, 54, c === "pouring" ? 5 : 3)}`;
     else if (c === "snowy" || c === "snowy-rainy")
-      body = svg`${cloud(20, 28, 1.2, "#B4B2A9")}
+      body = svg`${cloud(20, 28, 1.2, "#B4B2A9", "cloud-static")}
                  ${c === "snowy-rainy" ? drops(28, 54, 2) : ""}
                  ${flakes(c === "snowy-rainy" ? 50 : 28, 56, 3)}`;
     else if (c === "lightning" || c === "lightning-rainy")
-      body = svg`${cloud(20, 28, 1.2, "#5F5E5A")}
+      body = svg`${cloud(20, 28, 1.2, "#5F5E5A", "cloud-static")}
                  <path class="bolt" d="M48 54 L42 70 L50 70 L46 84 L60 64 L52 64 L56 54 Z"
                        fill="#EF9F27"/>
                  ${c === "lightning-rainy" ? drops(28, 72, 3) : ""}`;
@@ -754,12 +757,12 @@ class YetAnotherWeatherCard extends LitElement {
                 stroke-width="3" stroke-linecap="round"/>
         </g>`;
     else if (c === "hail")
-      body = svg`${cloud(20, 28, 1.2, "#5F5E5A")}
+      body = svg`${cloud(20, 28, 1.2, "#5F5E5A", "cloud-static")}
                  <circle class="hailstone" cx="32" cy="58" r="2.5" fill="#85B7EB"/>
                  <circle class="hailstone" style="animation-delay:.3s" cx="42" cy="58" r="2.5" fill="#85B7EB"/>
                  <circle class="hailstone" style="animation-delay:.6s" cx="52" cy="58" r="2.5" fill="#85B7EB"/>`;
     else if (c === "exceptional")
-      body = svg`${cloud(20, 28, 1.2, "#993C1D")}
+      body = svg`${cloud(20, 28, 1.2, "#993C1D", "cloud-static")}
                  <text x="50" y="80" text-anchor="middle" font-size="22"
                        font-weight="700" fill="#993C1D">!</text>`;
     else body = cloud(28, 40, 1.1, "#B4B2A9");
@@ -793,11 +796,18 @@ class YetAnotherWeatherCard extends LitElement {
       if (svg.__yawcCenteredFor === sig) return; // already centred for this motif
       const g = svg.querySelector("g.wx-motif");
       if (!g) return;
+      // Measure the motif at rest: getBBox includes the descendants' current
+      // (animated) transforms, so measuring mid-animation would centre each
+      // icon on a random phase (e.g. a raindrop halfway down). The
+      // wx-measuring class switches animations off for the measurement only.
       let bb;
+      svg.classList.add("wx-measuring");
       try {
         bb = g.getBBox();
       } catch (e) {
         return;
+      } finally {
+        svg.classList.remove("wx-measuring");
       }
       if (!bb || !bb.width) return;
       const minX = bb.x + bb.width / 2 - 50;
@@ -1529,6 +1539,9 @@ class YetAnotherWeatherCard extends LitElement {
       .wind      { animation: sway 3s ease-in-out infinite; }
       .fog       { animation: fogShift 4s ease-in-out infinite; }
       .hailstone { animation: hailFall 1s ease-in infinite; }
+
+      /* Used by _centerIcons() to measure motifs at rest */
+      .wx-measuring * { animation: none !important; }
 
       @media (prefers-reduced-motion: reduce) {
         .sun-rays, .cloud, .cloud2, .raindrop, .snowflake,
